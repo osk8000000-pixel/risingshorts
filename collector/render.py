@@ -249,6 +249,33 @@ HOW_TO = [
 ]
 
 
+def latest_guides(tpl_dir, n=6):
+    """templates/guide/*.html 에서 제목·설명·날짜를 읽어 최신 글 n개를 돌려준다."""
+    gdir = os.path.join(tpl_dir, "guide")
+    out = []
+    if not os.path.isdir(gdir):
+        return out
+    for name in os.listdir(gdir):
+        if not name.endswith(".html"):
+            continue
+        t = open(os.path.join(gdir, name), encoding="utf-8").read()
+        ti = re.search(r"<title>(.*?)</title>", t, re.S)
+        de = re.search(r'<meta name="description" content="([^"]*)"', t)
+        da = re.search(r'<p class="cm">([0-9.]+) ·', t)
+        out.append({"slug": name[:-5], "title": html.unescape(ti.group(1)).replace(" | 라이징쇼츠", "") if ti else name[:-5],
+                    "desc": html.unescape(de.group(1)) if de else "", "date": da.group(1) if da else ""})
+    out.sort(key=lambda g: (g["date"], g["slug"]), reverse=True)
+    return out[:n]
+
+
+def guide_block(guides, heading="데이터로 본 쇼츠 분석"):
+    if not guides:
+        return ""
+    cards = "".join(f'<a class="guide-card" href="/guide/{esc(g["slug"])}"><h2>{esc(g["title"])}</h2><p>{esc(g["desc"])}</p><span class="cm">{esc(g["date"])}</span></a>' for g in guides)
+    return (f'<section class="section"><div class="section-h"><h2>{heading}</h2><a class="btn" href="/guide">가이드 전체 보기</a></div>'
+            f'<p class="small" style="margin:0 0 12px">라이징쇼츠가 매시간 모으는 순위 데이터를 직접 분석해 쓴 글이에요.</p><div class="guides">{cards}</div></section>')
+
+
 # ---------- 페이지 ----------
 def render_all(site_dir, tpl_dir, homes, cats, details, updated, reports=None):
     """homes: {region: items}, cats: {(slug, region): payload}, details: {id: detail}."""
@@ -256,6 +283,7 @@ def render_all(site_dir, tpl_dir, homes, cats, details, updated, reports=None):
            for n in os.listdir(tpl_dir) if n.endswith(".html")}
     stamp = kst_text(updated) + " 갱신 · 1시간마다 자동 업데이트"
     written = 0
+    guides = latest_guides(tpl_dir, 6)
 
     # 홈 (국내: /, 해외: /us)
     for r in ("kr", "us"):
@@ -267,7 +295,7 @@ def render_all(site_dir, tpl_dir, homes, cats, details, updated, reports=None):
                 f'<p class="ct">{esc(title(v["t"]))}</p><span class="b-blue" style="align-self:flex-start">▲ {kn(v.get("vph"))}/시간</span></div></a>'
                 for v in homes.get("us", [])[:5])
         intro = intro_block(f"지금 {RNAME[r]} 쇼츠 흐름", summary_lines(items, RNAME[r])) + \
-            intro_block("순위 보는 법", HOW_TO)
+            intro_block("순위 보는 법", HOW_TO) + guide_block(guides)
         page = fill(tpl["index.html"], {
             "stamp": stamp,
             "heroTitle": f"지금 가장 빠르게 뜨는 {RNAME[r]} 쇼츠",
@@ -297,7 +325,7 @@ def render_all(site_dir, tpl_dir, homes, cats, details, updated, reports=None):
             intro = intro_block(f"{esc(c['name'])} 쇼츠는 이런 분야예요", [CAT_INTRO.get(c["slug"], "")] + summary_lines(items, f"{RNAME[r]} {esc(c['name'])}")) + \
                 intro_block(f"{esc(c['name'])} 쇼츠를 만든다면", [tips]) + \
                 intro_block("국내와 해외는 이렇게 달라요", [diff + ' <a href="/%s/%s">%s %s 순위 보기</a>' % (other, c["slug"], RNAME[other], esc(c["name"]))]) + \
-                '<p class="small" style="margin:8px 0 0"><a href="/guide/how-to-read-rankings">시간당 조회·구독자 대비 같은 지표 읽는 법 →</a></p>'
+                '<p class="small" style="margin:8px 0 0"><a href="/guide/how-to-read-rankings">시간당 조회·구독자 대비 같은 지표 읽는 법 →</a></p>' + guide_block(guides[:3], "쇼츠 분석 가이드")
             page = fill(tpl["category.html"], {
                 "crumbName": esc(c["name"]),
                 "name": f"{esc(c['name'])} 쇼츠 떡상 순위",

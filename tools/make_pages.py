@@ -143,6 +143,14 @@ pages = {
 <li>구독자 수에 비해 조회수가 많을수록 가산점(최대 4배)을 붙입니다. 작은 채널의 떡상을 놓치지 않기 위해서입니다.</li>
 <li>3분 이하이면서 세로 화면인 영상만 쇼츠로 봅니다. 업로드 7일이 지나면 추적을 끝냅니다.</li>
 </ul>
+<h2>분석 가이드</h2>
+<p>순위만 보여 주는 데서 그치지 않고, 모은 데이터를 직접 분석한 글을 <a href="/guide">가이드</a>에 정리합니다. 업로드 시간대, 영상 길이, 제목, 채널 규모, 분야별 경쟁처럼 쇼츠 운영자가 자주 궁금해하는 질문을 실제 숫자로 확인하고, 데이터의 한계도 함께 적습니다. 매주 새 글이 추가되고, <a href="/report">주간 리포트</a>는 매주 자동으로 쌓입니다.</p>
+<h2>이렇게 쓰면 좋아요</h2>
+<ul>
+<li>새 쇼츠를 기획하기 전에 내 분야의 순위를 보고 요즘 뜨는 소재와 길이를 확인하세요.</li>
+<li>국내와 해외 순위를 나란히 보면, 해외에서 먼저 뜬 포맷을 국내에 가져올 기회를 찾을 수 있어요.</li>
+<li>영상의 조회수 추이 그래프로 '지금 속도가 붙는 영상'과 '이미 꺾인 영상'을 구분해 보세요.</li>
+</ul>
 <h2>데이터 출처</h2>
 <p>모든 수치는 YouTube Data API로 공개된 정보만 받아 계산합니다. 라이징쇼츠는 YouTube 또는 Google과 제휴 관계가 아니며, 영상의 권리는 각 제작자에게 있습니다. 영상은 유튜브로 연결해 보여 드립니다.</p>
 </article>
@@ -155,9 +163,9 @@ pages = {
 <h2>자동으로 저장되는 정보</h2>
 <p>사이트는 쿠키나 브라우저 저장소에 이용자 정보를 남기지 않습니다. 방문 통계를 위해 Cloudflare가 쿠키 없이 접속 수 같은 집계 정보만 기록할 수 있습니다.</p>
 <h2>외부 서비스</h2>
-<p>썸네일 이미지는 YouTube 서버에서 불러오며, 글꼴은 Google Fonts에서 불러옵니다. 이 과정에서 해당 서비스가 접속 정보(IP 주소 등)를 받을 수 있습니다.</p><h2>광고</h2><p>사이트는 Google 애드센스 광고를 게재합니다. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용해 이용자가 이 사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 보여 줄 수 있습니다. 맞춤 광고는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 끌 수 있으며, Google이 데이터를 사용하는 방식은 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google 파트너 사이트 정책</a>에서 확인할 수 있습니다.</p><h2>문의</h2><p>개인정보와 관련한 문의는 <a href="/contact">문의 페이지</a>의 이메일로 보내 주세요.</p>
+<p>썸네일 이미지는 YouTube 서버에서 불러오며, 글꼴은 Google Fonts에서 불러옵니다. 이 과정에서 해당 서비스가 접속 정보(IP 주소 등)를 받을 수 있습니다.</p><h2>YouTube API 서비스</h2><p>사이트는 YouTube API 서비스를 사용해 공개된 쇼츠 정보(제목, 채널 이름, 조회수, 구독자 수, 썸네일 등)를 가져와 보여 줍니다. 사이트를 이용하면 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 서비스 약관</a>에 동의하는 것으로 봅니다. YouTube와 Google이 정보를 처리하는 방식은 <a href="http://www.google.com/policies/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>에서 확인할 수 있습니다. 사이트는 YouTube 계정 로그인이나 이용자의 YouTube 정보를 요청하지 않으며, YouTube API로 받은 영상 정보는 30일 안에 새로 받아 갱신하거나 삭제합니다. 순위·시간당 조회·구독자 대비 같은 지표는 YouTube API 데이터를 바탕으로 라이징쇼츠가 자체 계산한 값이며 YouTube가 제공하는 수치가 아닙니다.</p><h2>광고</h2><p>사이트는 Google 애드센스 광고를 게재합니다. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용해 이용자가 이 사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 보여 줄 수 있습니다. 맞춤 광고는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 끌 수 있으며, Google이 데이터를 사용하는 방식은 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google 파트너 사이트 정책</a>에서 확인할 수 있습니다.</p><h2>문의</h2><p>개인정보와 관련한 문의는 <a href="/contact">문의 페이지</a>의 이메일로 보내 주세요.</p>
 <h2>시행일</h2>
-<p>이 방침은 2026년 11월 6일부터 적용됩니다. (광고 항목 추가: 2026년 11월 6일)</p>
+<p>이 방침은 2026년 11월 6일부터 적용됩니다. (광고 항목 추가: 2026년 11월 6일, YouTube API 서비스 항목 추가: 2026년 11월 10일)</p>
 </article>
 '''),
 }
