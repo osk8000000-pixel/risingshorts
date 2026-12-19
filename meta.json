@@ -1,0 +1,14 @@
+{
+ "updated": "2026-12-19T21:15+09:00",
+ "filings_seen": 11672,
+ "items": 20,
+ "by_status": {
+  "upcoming": 7,
+  "subscribing": 0,
+  "refund": 0,
+  "done": 4,
+  "withdrawn": 9,
+  "unknown": 0
+ },
+ "errors": []
+}
